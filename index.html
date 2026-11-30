@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Manajemen Tugas</title>
+</head>
+<body>
+    <h1>Aplikasi Manajemen Tugas</h1>
+
+    <input id="taskInput" type="text" placeholder="Masukkan tugas">
+    <button onclick="addTask()">Tambah Tugas</button>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const task = input.value.trim();
+
+            if (task === "") {
+                alert("Tugas tidak boleh kosong!");
+                return;
+            }
+
+            const li = document.createElement("li");
+            li.textContent = task;
+
+            document.getElementById("taskList").appendChild(li);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
