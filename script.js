@@ -60,9 +60,18 @@ function addTask() {
         return;
     }
 
+    const existingTasks = [];
+    document.querySelectorAll("#taskList li span").forEach(item => {
+        existingTasks.push(item.textContent.trim());
+    });
+
+    if (existingTasks.some(item => item.toLowerCase() === task.toLowerCase())) {
+        alert("Tugas sudah ada! Silakan masukkan tugas yang berbeda.");
+        return;
+    }
+
     createTaskElement(task);
     saveTasks();
     input.value = "";
 }
-
 loadTasks();
