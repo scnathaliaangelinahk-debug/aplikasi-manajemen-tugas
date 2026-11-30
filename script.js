@@ -56,7 +56,7 @@ function addTask() {
     const task = input.value.trim();
 
     if (task === "") {
-        alert("Tugas tidak boleh kosong!");
+        alert("Silakan masukkan nama tugas terlebih dahulu sebelum menekan tombol Tambah!");
         return;
     }
 
