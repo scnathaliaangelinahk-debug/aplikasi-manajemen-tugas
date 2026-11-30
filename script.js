@@ -29,9 +29,10 @@ function createTaskElement(task) {
         const newTask = prompt("Ubah tugas:", taskText.textContent.trim());
 
         if (newTask !== null && newTask.trim() !== "") {
-            taskText.textContent = newTask.trim() + " ";
-            saveTasks();
-        }
+    taskText.textContent = newTask.trim() + " ";
+    saveTasks();
+    alert("Tugas berhasil diperbarui!");
+}
     };
 
     const deleteButton = document.createElement("button");
