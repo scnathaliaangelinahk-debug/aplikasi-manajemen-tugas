@@ -1,12 +1,22 @@
-function addTask() {
-    const input = document.getElementById("taskInput");
-    const task = input.value.trim();
+function loadTasks() {
+    const savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-    if (task === "") {
-        alert("Tugas tidak boleh kosong!");
-        return;
-    }
+    savedTasks.forEach(task => {
+        createTaskElement(task);
+    });
+}
 
+function saveTasks() {
+    const tasks = [];
+
+    document.querySelectorAll("#taskList li span").forEach(item => {
+        tasks.push(item.textContent.trim());
+    });
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function createTaskElement(task) {
     const li = document.createElement("li");
 
     const taskText = document.createElement("span");
@@ -20,6 +30,7 @@ function addTask() {
 
         if (newTask !== null && newTask.trim() !== "") {
             taskText.textContent = newTask.trim() + " ";
+            saveTasks();
         }
     };
 
@@ -29,6 +40,7 @@ function addTask() {
     deleteButton.onclick = function() {
         if (confirm("Yakin ingin menghapus tugas ini?")) {
             li.remove();
+            saveTasks();
         }
     };
 
@@ -37,6 +49,20 @@ function addTask() {
     li.appendChild(deleteButton);
 
     document.getElementById("taskList").appendChild(li);
+}
 
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const task = input.value.trim();
+
+    if (task === "") {
+        alert("Tugas tidak boleh kosong!");
+        return;
+    }
+
+    createTaskElement(task);
+    saveTasks();
     input.value = "";
 }
+
+loadTasks();
